@@ -53,3 +53,9 @@ include vendor/samsung/kltexx/BoardConfigVendor.mk
 
 # inherit from the proprietary version
 include vendor/samsung/msm8974-common/BoardConfigVendor.mk
+
+# Bionic: pass shim libs and SDK version overrides to linker
+_empty :=
+_space := $(_empty) $(_empty)
+$(call soong_config_set,bionic,ld_shim_libs,"$(subst $(_space),:,$(strip $(TARGET_LD_SHIM_LIBS)))")
+$(call soong_config_set,bionic,sdk_version_overrides,"$(strip $(TARGET_PROCESS_SDK_VERSION_OVERRIDE))")
