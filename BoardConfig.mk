@@ -19,7 +19,7 @@ include device/samsung/msm8974-common/BoardConfig.mk
 DEVICE_PATH := device/samsung/klte
 
 # Bluetooth
-BOARD_CUSTOM_BT_CONFIG := $(DEVICE_PATH)/bluetooth/vnd_klte.txt
+$(call soong_config_set,brcm_libbt,custom_bt_config,//device/samsung/klte:vnd_klte.txt)
 BOARD_HAVE_SAMSUNG_BLUETOOTH := true
 
 # Build Fingerprint

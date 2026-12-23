@@ -5,3 +5,8 @@
 
 soong_namespace {
 }
+
+filegroup {
+    name: "vnd_klte.txt",
+    srcs: ["bluetooth/vnd_klte.txt"],
+}
